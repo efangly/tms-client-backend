@@ -271,7 +271,7 @@ func (a *ArchiveService) archiveDayFromTable(sourceTable, day string, deleteAfte
 			PeriodDate:  day,
 			FilePath:    filePath,
 			RowCount:    len(rows),
-			ArchivedAt:  database.GetThailandTime(),
+			ArchivedAt:  database.GetThailandTime().Truncate(time.Second),
 		}
 		return tx.Clauses(clause.OnConflict{
 			Columns:   []clause.Column{{Name: "source_table"}, {Name: "period_date"}},
